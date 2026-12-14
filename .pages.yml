@@ -1,11 +1,17 @@
 # Pages CMS configuration — https://pagescms.org/docs/configuration/
+settings:
+  commit: {identity: user}
 media:
 - name: images
   label: Photos
   input: img
   output: img
-  categories:
-  - image
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  rename: true
 - name: files
   label: Documents
   input: files
@@ -14,6 +20,7 @@ media:
   - document
   - image
   - spreadsheet
+  rename: true
 content:
 - name: home
   label: Home page
@@ -64,6 +71,7 @@ content:
       label: Photo
       type: image
       options: {media: images}
+      description: 'Tall photo (4:5) with a rounded top. About 1200 × 1500 px. JPG or PNG, under 500 KB.'
     - {name: photo_alt, label: Photo description (for screen readers), type: string}
 - name: about
   label: About NVC
@@ -119,6 +127,7 @@ content:
       label: Group photo
       type: image
       options: {media: images}
+      description: 'Very wide on computers (21:9), squarer on phones (4:3); the edges are cut off. About 2000 × 1300 px, people in the middle. JPG or PNG, under 500 KB.'
     - {name: photo_alt, label: Photo description, type: string}
     - name: kicker
       label: Small label
@@ -161,6 +170,7 @@ content:
     fields:
     - name.en
     - order
+    - show
     sort:
     - order
     default: {sort: order, order: asc}
@@ -172,10 +182,11 @@ content:
     - {name: en, label: English, type: string}
     - {name: ka, label: ქართული (Georgian), type: string}
   - {name: order, label: Order (1 = shown first), type: number, description: '1, 2, 3 … To put something in between, use e.g. 2.5'}
+  - {name: show, label: Show on the website, type: boolean, default: true, description: Switch off to hide this entry without deleting it.}
   - name: photo
     label: Photo
     type: image
-    description: Portrait, ideally at least 800 px wide
+    description: 'Portrait (4:5), face in the upper part. About 800 × 1000 px. JPG or PNG, under 500 KB.'
     options: {media: images}
   - name: role
     label: Role / titles
@@ -219,9 +230,10 @@ content:
     - {name: en, label: English, type: string}
     - {name: ka, label: ქართული (Georgian), type: string}
   - name: banner
-    label: Banner photo (optional – leave empty for the plain header)
+    label: Banner photo (optional)
     type: image
     options: {media: images}
+    description: Full-width strip behind the page heading, darkened. About 2400 × 700 px, nothing important near the edges. JPG or PNG, under 500 KB. Leave empty for the plain header.
   - {name: banner_alt, label: Banner description, type: string}
   - name: intro
     label: Intro line
@@ -249,6 +261,7 @@ content:
       label: Section photo
       type: image
       options: {media: images}
+      description: 'Wide strip (21:6; 16:7 on phones). About 2000 × 700 px, subject in the middle. JPG or PNG, under 500 KB.'
     - {name: image_alt, label: Photo description, type: string}
   - name: learn
     label: 'Section 2: Learn more'
@@ -270,6 +283,7 @@ content:
       label: Section photo
       type: image
       options: {media: images}
+      description: 'Wide strip (21:6; 16:7 on phones). About 2000 × 700 px, subject in the middle. JPG or PNG, under 500 KB.'
     - {name: image_alt, label: Photo description, type: string}
   - name: coming_soon
     label: Text for items not ready yet
@@ -324,6 +338,7 @@ content:
     label: Cover image (optional)
     type: image
     options: {media: images}
+    description: Landscape (16:10). About 1000 × 625 px. JPG or PNG, under 500 KB. Leave empty for a plain card.
   - name: links
     label: Buttons (the first one is the main button)
     type: object
@@ -399,6 +414,7 @@ content:
     label: Cover image (optional)
     type: image
     options: {media: images}
+    description: Landscape (16:10). About 1000 × 625 px. JPG or PNG, under 500 KB. Leave empty for a plain card.
   - name: links
     label: Buttons (the first one is the main button)
     type: object
@@ -438,6 +454,12 @@ content:
     fields:
     - {name: en, label: English, type: string}
     - {name: ka, label: ქართული (Georgian), type: string}
+  - name: empty
+    label: Text shown when there are no posts
+    type: object
+    fields:
+    - {name: en, label: English, type: string}
+    - {name: ka, label: ქართული (Georgian), type: string}
 - name: news
   label: What's New
   type: collection
@@ -450,6 +472,7 @@ content:
     - title.en
     - when.en
     - order
+    - show
     sort:
     - order
     default: {sort: order, order: asc}
@@ -461,7 +484,7 @@ content:
     - {name: en, label: English, type: string}
     - {name: ka, label: ქართული (Georgian), type: string}
   - {name: order, label: Order (1 = shown first), type: number, description: '1, 2, 3 … To put something in between, use e.g. 2.5'}
-  - {name: example, label: Example placeholder (shows an 'Example' badge), type: boolean}
+  - {name: show, label: Show on the website, type: boolean, default: true, description: Switch off to hide this entry without deleting it.}
   - name: kind
     label: Type (e.g. Invitation, News, Article)
     type: object
@@ -477,7 +500,7 @@ content:
   - name: image
     label: Picture (optional)
     type: image
-    description: Your own picture for the card, e.g. a photo or poster
+    description: 'Your own picture for the card, e.g. a photo or poster. Landscape (about 16:9), cropped to fill. About 1200 × 675 px, subject in the centre. JPG or PNG, under 500 KB.'
     options: {media: images}
   - {name: link, label: Link (optional), type: string, description: 'Website, registration form, Instagram post …'}
   - name: document
@@ -545,6 +568,14 @@ content:
   path: src/_data/site.json
   fields:
   - {name: name, label: Site name, type: string}
+  - name: social
+    label: Social media links
+    description: Shown in the footer and under Contact us. Click "Add an entry" to add another one.
+    type: object
+    list: true
+    fields:
+    - {name: name, label: 'Name shown (e.g. Instagram, Facebook)', type: string}
+    - {name: url, label: 'Link (https://…)', type: string}
   - name: menu
     label: Menu (names only)
     description: Change the wording of the menu items here. Please don't add or remove items.
