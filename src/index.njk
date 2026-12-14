@@ -72,14 +72,17 @@ permalink: index.html
       <div>
         <h2 style="margin:0"{{ attr(news_page.heading) }}>{{ news_page.heading.en | safe }}</h2>
       </div>
-      <div class="arrows"><button aria-label="Previous" onclick="rail(-1)">←</button><button aria-label="Next" onclick="rail(1)">→</button></div>
+      {%- if collections.news.length %}<div class="arrows"><button aria-label="Previous" onclick="rail(-1)">←</button><button aria-label="Next" onclick="rail(1)">→</button></div>{% endif %}
     </div>
     <style>.rail .post .poster.photo{background-size:cover !important;background-position:center !important}</style>
+    {%- if collections.news.length %}
     <div class="rail" id="rail">
 {%- for n in collections.news %}{% set d = n.data %}
       <article class="post">{% if d.card.href %}<a href="{{ d.card.href }}" target="_blank" rel="noopener">{% endif %}<div class="poster{% if d.card.picture %} photo{% endif %}"{% if d.card.picture %} style="background-image:url('{{ d.card.picture }}')"{% endif %}{{ attr(d.title) }}>{{ d.title.en | safe }}</div>{% if d.card.href %}</a>{% endif %}<div class="post-body">{% if d.example %}<span class="ex" data-ka="მაგალითი">Example</span>{% endif %}<span class="tag"{{ attr(d.kind) }}>{{ d.kind.en | safe }}</span><span class="date"{{ attr(d.when) }}>{{ d.when.en | safe }}</span></div></article>
 {%- endfor %}
     </div>
+    {%- else %}<p class="sub" style="margin:18px 0 0"{{ attr(news_page.empty) }}>{{ news_page.empty.en | safe }}</p>
+    {%- endif %}
   </div>
 </section>
 
@@ -112,6 +115,7 @@ permalink: index.html
       <h2{{ attr(c.heading) }}>{{ c.heading.en | safe }}</h2>
       {%- if c.text.en %}<p class="sub"{{ attr(c.text) }}>{{ c.text.en | safe }}</p>{% endif %}
       {%- if c.email %}<a class="ct-mail" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+      {%- if site.social and site.social.length %}<div class="ct-social">{% for s in site.social %}{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endif %}{% endfor %}</div>{% endif %}
     </div>
     {%- set cfAction = cf.form_action or ("https://formsubmit.co/ajax/" + c.email if c.email else "") %}
     <form class="cf" id="cf" method="POST" action="{{ cfAction }}">

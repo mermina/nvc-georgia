@@ -4,6 +4,7 @@ title:
   ka: მოსმენა პასუხამდე
 order: 4
 example: true
+show: false
 kind:
   en: Article
   ka: სტატია

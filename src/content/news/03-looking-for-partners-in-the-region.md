@@ -4,6 +4,7 @@ title:
   ka: ვეძებთ პარტნიორებს რეგიონში
 order: 3
 example: true
+show: false
 kind:
   en: Call to action
   ka: მოწოდება

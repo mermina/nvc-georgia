@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} — {{ site.name }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={{ build.v }}">
-<style>.logo{gap:12px}.logo .lg-bar{height:30px}.logo .lg-kaen{gap:3px;margin-left:0}.logo .lg-kaen span:first-child{font-size:1.02rem}.logo .lg-kaen span:last-child{font-size:.68rem;letter-spacing:.3em}@media (max-width:400px){.logo{gap:9px}.logo .lg-nvc{font-size:1.5rem}.logo .lg-kaen span:first-child{font-size:.9rem}.logo .lg-kaen span:last-child{font-size:.6rem}}</style>
+<style>.logo{gap:12px}.logo .lg-bar{height:30px}.logo .lg-kaen{gap:3px;margin-left:0}.logo .lg-kaen span:first-child{font-size:1.02rem}.logo .lg-kaen span:last-child{font-size:.68rem;letter-spacing:.3em}@media (max-width:400px){.logo{gap:9px}.logo .lg-nvc{font-size:1.5rem}.logo .lg-kaen span:first-child{font-size:.9rem}.logo .lg-kaen span:last-child{font-size:.6rem}}.social{display:flex;gap:16px;flex-wrap:wrap}.social a,.ct-social a{font-weight:700;color:var(--blue-deep);text-decoration:none}.social a:hover,.ct-social a:hover{color:var(--green-deep)}.ct-social{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}</style>
 </head>
 <body>
 <nav>
@@ -30,6 +29,9 @@
 {{ content | safe }}
 <footer id="site-footer">
   <span>{{ site.name }}</span>
+  {%- if site.social and site.social.length %}
+  <span class="social">{% for s in site.social %}{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% endif %}{% endfor %}</span>
+  {%- endif %}
   {%- if site.contact.en %}
   <span data-ka="{{ site.contact.ka or site.contact.en }}">{{ site.contact.en | safe }}</span>
   {%- endif %}

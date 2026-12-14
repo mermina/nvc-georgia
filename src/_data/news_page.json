@@ -2,5 +2,9 @@
   "heading": {
     "en": "What's New",
     "ka": "სიახლეები"
+  },
+  "empty": {
+    "en": "News and upcoming events will appear here soon.",
+    "ka": "სიახლეები და მომავალი ღონისძიებები მალე აქ გამოჩნდება."
   }
 }

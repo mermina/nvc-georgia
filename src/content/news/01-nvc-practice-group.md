@@ -4,6 +4,7 @@ title:
   ka: NVC პრაქტიკის ჯგუფი
 order: 1
 example: true
+show: false
 kind:
   en: Invitation
   ka: მოწვევა

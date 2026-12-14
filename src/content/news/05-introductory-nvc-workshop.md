@@ -4,6 +4,7 @@ title:
   ka: შესავალი NVC სემინარი
 order: 5
 example: true
+show: false
 kind:
   en: Invitation
   ka: მოწვევა

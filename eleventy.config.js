@@ -40,10 +40,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "img": "img" });
   eleventyConfig.addPassthroughCopy({ "files": "files" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "." });
-  eleventyConfig.addPassthroughCopy({ "src/options.html": "options.html" });
 
   const byOrder = (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0);
-  eleventyConfig.addCollection("team", api => api.getFilteredByGlob("src/content/team/*.md").sort(byOrder));
+  // "Show on the website" switch in Pages CMS: entries switched off are kept but not published
+  const shown = it => it.data.show !== false;
+  eleventyConfig.addCollection("team", api => api.getFilteredByGlob("src/content/team/*.md").filter(shown).sort(byOrder));
   eleventyConfig.addCollection("materials", api => {
     const items = api.getFilteredByGlob(["src/content/practice/*.md", "src/content/learn/*.md"]).sort(byOrder);
     for (const it of items) {
@@ -54,7 +55,7 @@ export default function (eleventyConfig) {
     return items;
   });
   eleventyConfig.addCollection("news", async api => {
-    const items = api.getFilteredByGlob("src/content/news/*.md").sort(byOrder);
+    const items = api.getFilteredByGlob("src/content/news/*.md").filter(shown).sort(byOrder);
     for (const it of items) it.data.card = await resolveNews(it.data);
     return items;
   });
